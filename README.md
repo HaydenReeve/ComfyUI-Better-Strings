@@ -1,47 +1,56 @@
 # ComfyUI Better Strings
 
-Strings should be easy, and simple.
+[![Comfy Registry](https://img.shields.io/badge/Comfy%20Registry-comfyui--better--strings-b4f980?labelColor=20232b)](https://registry.comfy.org/nodes/comfyui-better-strings) [![Licence](https://img.shields.io/github/license/HaydenReeve/ComfyUI-Better-Strings?label=licence)](LICENSE)
 
-This repository aims to provide a set of nodes that make working with strings in ComfyUI a little bit easier.
+A multiline text node for ComfyUI that chains into the next one, so you build long text from parts you can read whole.
 
-As it currently stands, it adds a single, extremely basic node: The Better String.
+![A ComfyUI canvas where the node shows its whole text in a multiline box and routes through reroute nodes to Save Image, while a Primitive beside it clips its text to one line](assets/readme/canvas.png)
 
-In the future, I hope to add support for better string concatenation as well as simple A1111 style wildcards.
+Better Multiline String 💡 is a node with a multiline text box and a `STRING` output. It wraps long text, such as a prompt or a file name prefix, and its output links to any `STRING` input, such as the `filename_prefix` of the Save Image node.
 
-## Better String
+## Chain
 
-The Better String node is a simple node that gives you access to a primitive multi-line string.
+Link one node's `STRING` output to the next node's `chain` input, and the next node puts its own text after the chained text.
 
-_"But there's already a primitive string node, why do I need this?"_
+- With nothing on `chain`, or only whitespace, the node outputs its own text unchanged.
+- Otherwise, the node trims trailing whitespace from the chained text, adds a comma unless one is already there, then a blank line, then its own text.
+- The join adds a comma and a blank line, which suits a prompt. For a file name prefix, use a node with nothing on `chain`.
 
-Well, you don't need this. But you might want this if you are sick and tired of your primitive node defaulting to a singleline string and cutting off 
-half of the content that you've entered.
+For example, `glass bottle` on `chain` and `galaxy inside` in the text box give this output.
 
-Example:
+```text
+glass bottle,
 
-> Convert the filename of the Save Image node to a widget and drag in a primitive string node.
->
-> See that, once the string gets sufficiently large, it cuts off half of the string. This is most frustrating when using variables to name files,
-> such
-> as your checkpoint name, datetime, or prompt details.
->
-> Now, you can plug in a Better String node and it will automatically default to a multiline string, allowing you to see the entire string.
-
-It also allows you to connect the primitive to rerouting nodes way easier, if you're into that sort of thing.
-
-![image](https://github.com/HaydenReeve/ComfyUI-Better-Strings/assets/39004735/5c04cb66-ab32-44ea-b1e8-67b0b674cca9)
-
-# Installation
-
-> Please note: I will be supporting the ComfyUI Registry initiative and you will be able to access my nodes directly 
-> through the registry in the future.
-
-Navigate to ComfyUI/custom_nodes in your terminal of choice, then run the following command:
-
-```bash
-git clone https://github.com/HaydenReeve/ComfyUI-Better-Strings/
+galaxy inside
 ```
 
-That's it!
+## Install
 
-You'll find my nodes under the heading `Better Things 💡`
+The node needs only ComfyUI.
+
+Install it from the [Comfy Registry](https://registry.comfy.org/nodes/comfyui-better-strings) with [comfy-cli](https://github.com/Comfy-Org/comfy-cli).
+
+```bash
+comfy node registry-install comfyui-better-strings
+```
+
+To install from source, clone the repository into ComfyUI's `custom_nodes` folder.
+
+```bash
+cd ComfyUI/custom_nodes
+git clone https://github.com/HaydenReeve/ComfyUI-Better-Strings
+```
+
+Restart ComfyUI, then add **Better Multiline String 💡** from the **Better Things 💡** category, or find it by name in the node search.
+
+## Inputs and output
+
+| Name | Kind | What it does |
+| --- | --- | --- |
+| `string` | Text box | The node's own text. |
+| `chain` | Optional `STRING` input | Text from an earlier node, placed before this node's text. It shows as a socket and takes a link. |
+| `STRING` | Output | This node's text, after any chained text. |
+
+## Licence
+
+The project uses the GNU General Public License, version 3. The full text is in [LICENSE](LICENSE).
