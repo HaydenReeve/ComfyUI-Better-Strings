@@ -51,6 +51,10 @@ Restart ComfyUI, then add **Better Multiline String 💡** from the **Better Thi
 | `chain` | Optional `STRING` input | Text from an earlier node, placed before this node's text. It shows as a socket and takes a link. |
 | `STRING` | Output | This node's text, after any chained text. |
 
+## Contributing
+
+The repository's leak guard blocks commits and pushes that hold personal or machine-specific data. Set it up once in each clone, as the [hooks README](.githooks/README.md) describes.
+
 ## Licence
 
 The project uses the GNU General Public License, version 3. The full text is in [LICENSE](LICENSE).
