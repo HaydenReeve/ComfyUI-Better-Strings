@@ -57,6 +57,7 @@ Restart ComfyUI, then add **Better Multiline String 💡** from the **Better Thi
 - `assets/readme/` holds the README art.
 - `.githooks/` holds the hooks that block personal data from commits and pushes.
 - `.github/workflows/` holds the workflow that publishes to the Comfy Registry.
+- `.github/pull_request_template.md` holds the outline for new pull requests.
 - `__init__.py` registers the node, and ComfyUI imports it from the cloned folder's root.
 - `pyproject.toml` holds the Comfy Registry metadata, and ComfyUI reads it from the root.
 
