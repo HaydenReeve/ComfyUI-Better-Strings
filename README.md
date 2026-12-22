@@ -51,6 +51,15 @@ Restart ComfyUI, then add **Better Multiline String 💡** from the **Better Thi
 | `chain` | Optional `STRING` input | Text from an earlier node, placed before this node's text. It shows as a socket and takes a link. |
 | `STRING` | Output | This node's text, after any chained text. |
 
+## Layout
+
+- `src/` holds the node's source.
+- `assets/readme/` holds the README art.
+- `.githooks/` holds the hooks that block personal data from commits and pushes.
+- `.github/workflows/` holds the workflow that publishes to the Comfy Registry.
+- `__init__.py` registers the node, and ComfyUI imports it from the cloned folder's root.
+- `pyproject.toml` holds the Comfy Registry metadata, and ComfyUI reads it from the root.
+
 ## Contributing
 
 The repository's leak guard blocks commits and pushes that hold personal or machine-specific data. Set it up once in each clone, as the [hooks README](.githooks/README.md) describes.
