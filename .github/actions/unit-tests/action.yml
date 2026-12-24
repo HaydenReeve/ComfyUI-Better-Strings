@@ -4,6 +4,6 @@ description: Runs the shared check on this repository's tests. The version appea
 runs:
   using: composite
   steps:
-    - uses: HaydenReeve/.github/actions/unit-tests@v0.5.0
+    - uses: HaydenReeve/.github/actions/unit-tests@v0.6.0
       with:
         command: python -m unittest discover -s tests

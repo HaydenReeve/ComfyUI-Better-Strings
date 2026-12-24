@@ -57,7 +57,7 @@ Restart ComfyUI, then add **Better Multiline String 💡** from the **Better Thi
 - `tests/` holds the unit tests.
 - `assets/readme/` holds the README art.
 - `.githooks/` holds the hooks that block personal data from commits and pushes.
-- `.github/workflows/` holds the test, prose quality, leak guard, and Dependabot merge workflows, and the one that publishes to the Comfy Registry.
+- `.github/workflows/` holds the test, prose quality, issue prose, leak guard, and Dependabot merge workflows, and the one that publishes to the Comfy Registry.
 - `.github/actions/` holds the versions of the shared checks, and `.github/dependabot.yml` keeps them current.
 - `.github/pull_request_template.md` holds the outline for new pull requests.
 - `__init__.py` registers the node, and ComfyUI imports it from the cloned folder's root.
