@@ -1,0 +1,6 @@
+# The credential rules for the hooks and the Leak guard check. The guard reads no other gitleaks settings, and
+# `gitleaks:allow` comments have no effect. To clear a false match, add an [[allowlists]] entry to this file in
+# HaydenReeve/.github. For the entry's format, see https://github.com/gitleaks/gitleaks#configuration
+
+[extend]
+useDefault = true
