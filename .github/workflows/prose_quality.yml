@@ -1,0 +1,31 @@
+name: Prose quality
+
+## GitHub sends `edited` when the title or the description changes.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+## A newer push or edit cancels the older run. The newest run then writes the comment.
+concurrency:
+  group: prose-quality-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  prose_quality:
+    name: Prose quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      ## The check compares the pull request's merge commit with its first parent, so it needs both.
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check
+        uses: ./.github/actions/prose-quality

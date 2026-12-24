@@ -1,8 +1,14 @@
 version: 2
 updates:
-  ## Watches only the version of the shared check.
+  ## Watches only the versions of the shared checks, and updates them in one pull request.
   - package-ecosystem: github-actions
-    directory: /.github/actions/leak-guard
+    directories:
+      - /.github/actions/leak-guard
+      - /.github/actions/prose-quality
+      - /.github/actions/unit-tests
+    groups:
+      shared-checks:
+        patterns: ['*']
     schedule:
       interval: daily
     ## Dependabot holds a new version back for 3 days by default. Zero days removes that wait.

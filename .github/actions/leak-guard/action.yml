@@ -4,4 +4,4 @@ description: Runs the shared check on this repository. The version appears only 
 runs:
   using: composite
   steps:
-    - uses: HaydenReeve/.github/actions/leak-guard@v0.3.1
+    - uses: HaydenReeve/.github/actions/leak-guard@v0.5.0
