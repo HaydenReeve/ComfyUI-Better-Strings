@@ -54,6 +54,7 @@ Restart ComfyUI, then add **Better Multiline String 💡** from the **Better Thi
 ## Layout
 
 - `src/` holds the node's source.
+- `tests/` holds the unit tests.
 - `assets/readme/` holds the README art.
 - `.githooks/` holds the hooks that block personal data from commits and pushes.
 - `.github/workflows/` holds the leak guard and Dependabot merge workflows, and the one that publishes to the Comfy Registry.
@@ -61,6 +62,14 @@ Restart ComfyUI, then add **Better Multiline String 💡** from the **Better Thi
 - `.github/pull_request_template.md` holds the outline for new pull requests.
 - `__init__.py` registers the node, and ComfyUI imports it from the cloned folder's root.
 - `pyproject.toml` holds the Comfy Registry metadata, and ComfyUI reads it from the root.
+
+## Tests
+
+Run the tests from the repository's root. They need only Python.
+
+```bash
+python -m unittest discover -s tests
+```
 
 ## Contributing
 
