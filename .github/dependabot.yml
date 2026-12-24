@@ -1,0 +1,10 @@
+version: 2
+updates:
+  ## Watches only the version of the shared check.
+  - package-ecosystem: github-actions
+    directory: /.github/actions/leak-guard
+    schedule:
+      interval: daily
+    ## Dependabot holds a new version back for 3 days by default. Zero days removes that wait.
+    cooldown:
+      default-days: 0

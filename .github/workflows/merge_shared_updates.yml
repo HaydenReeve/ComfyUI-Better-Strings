@@ -1,0 +1,32 @@
+name: Merge shared updates
+
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    name: Turn on auto-merge
+    ## Dependabot puts the kind of update in the branch name. GitHub merges the pull request once its required checks pass.
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && startsWith(github.head_ref, 'dependabot/github_actions/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Turn on squash auto-merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          PULL: ${{ github.event.pull_request.number }}
+        run: gh pr merge "$PULL" --repo "$GITHUB_REPOSITORY" --auto --squash --match-head-commit "$HEAD"
+
+      ## GitHub keeps a branch that this token merged, so each update deletes the branches of the updates before it.
+      - name: Delete the branches of merged updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr list --repo "$GITHUB_REPOSITORY" --author app/dependabot --state merged --json headRefName \
+            --jq '.[].headRefName | select(. != env.GITHUB_HEAD_REF)' |
+            while read -r branch; do
+              gh api --silent --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$branch" 2> /dev/null || true
+            done
