@@ -10,14 +10,14 @@ The guard prints only each finding's rule and location. A `credential` finding n
 | --- | --- |
 | `profile-path` | User profile paths on Windows, macOS, and Linux |
 | `drive-path` | Any drive-rooted path |
-| `email` | Email addresses, except `noreply` addresses |
+| `email` | Email addresses, except `noreply` addresses and the GitHub support address that Dependabot signs with |
 | `identity` | The current username, computer name, git `user.name` and each word in it, and `user.email`, case-insensitive, skipping values shorter than three characters |
 | `denylist` | Terms from your private denylist file, case-insensitive |
 | `credential` | Secrets, through [gitleaks](https://github.com/gitleaks/gitleaks) |
 
 ## Setup
 
-The guard needs [PowerShell 7](https://github.com/PowerShell/PowerShell) (`pwsh`) and [gitleaks](https://github.com/gitleaks/gitleaks) on `PATH`, and blocks every commit and push until `gitleaks` and the denylist are both in place.
+The guard needs [PowerShell 7](https://github.com/PowerShell/PowerShell) (`pwsh`), Git 2.41 or later, and [gitleaks](https://github.com/gitleaks/gitleaks) on `PATH`, and blocks every commit and push until `gitleaks` and the denylist are both in place.
 
 Keep the denylist file outside the repository, and give `git config` an absolute path or one that starts with `~/`. Then run these once in each clone.
 

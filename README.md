@@ -56,14 +56,15 @@ Restart ComfyUI, then add **Better Multiline String 💡** from the **Better Thi
 - `src/` holds the node's source.
 - `assets/readme/` holds the README art.
 - `.githooks/` holds the hooks that block personal data from commits and pushes.
-- `.github/workflows/` holds the workflow that publishes to the Comfy Registry.
+- `.github/workflows/` holds the leak guard and Dependabot merge workflows, and the one that publishes to the Comfy Registry.
+- `.github/actions/` holds the version of the shared leak guard check, and `.github/dependabot.yml` keeps it current.
 - `.github/pull_request_template.md` holds the outline for new pull requests.
 - `__init__.py` registers the node, and ComfyUI imports it from the cloned folder's root.
 - `pyproject.toml` holds the Comfy Registry metadata, and ComfyUI reads it from the root.
 
 ## Contributing
 
-The repository's leak guard blocks commits and pushes that hold personal or machine-specific data. Set it up once in each clone, as the [hooks README](.githooks/README.md) describes.
+The repository's leak guard blocks commits and pushes that hold personal or machine-specific data. Set it up once in each clone, as the [hooks README](.githooks/README.md) describes. The shared `Leak guard` check in [`HaydenReeve/.github`](https://github.com/HaydenReeve/.github) also reads every pull request, and a leak in its commits, title, or description blocks the merge.
 
 ## Licence
 

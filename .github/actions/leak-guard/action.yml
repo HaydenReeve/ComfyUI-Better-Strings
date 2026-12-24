@@ -1,0 +1,7 @@
+name: Leak guard
+description: Runs the shared check on this repository. The version appears only here.
+
+runs:
+  using: composite
+  steps:
+    - uses: HaydenReeve/.github/actions/leak-guard@v0.3.1
