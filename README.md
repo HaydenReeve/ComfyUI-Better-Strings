@@ -45,6 +45,8 @@ Restart ComfyUI, then add **Better Multiline String 💡** from the **Better Thi
 
 ## Inputs and output
 
+The node joins its own text to any chained text and passes the result on.
+
 | Name | Kind | What it does |
 | --- | --- | --- |
 | `string` | Text box | The node's own text. |
@@ -53,13 +55,14 @@ Restart ComfyUI, then add **Better Multiline String 💡** from the **Better Thi
 
 ## Layout
 
+The node's code sits in `src/`, apart from the files that ComfyUI reads from the root.
+
 - `src/` holds the node's source.
 - `tests/` holds the unit tests.
 - `assets/readme/` holds the README art.
 - `.githooks/` holds the hooks that block personal data from commits and pushes.
 - `.github/workflows/` holds the test, prose quality, issue prose, leak guard, and Dependabot merge workflows, and the one that publishes to the Comfy Registry.
 - `.github/actions/` holds the versions of the shared checks, and `.github/dependabot.yml` keeps them current.
-- `.github/pull_request_template.md` holds the outline for new pull requests.
 - `__init__.py` registers the node, and ComfyUI imports it from the cloned folder's root.
 - `pyproject.toml` holds the Comfy Registry metadata, and ComfyUI reads it from the root.
 
