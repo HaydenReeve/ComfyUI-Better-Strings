@@ -45,6 +45,8 @@ Restart ComfyUI, then add **Better Multiline String 💡** from the **Better Thi
 
 ## Inputs and output
 
+The node joins its own text to any chained text and passes the result on.
+
 | Name | Kind | What it does |
 | --- | --- | --- |
 | `string` | Text box | The node's own text. |
@@ -52,6 +54,8 @@ Restart ComfyUI, then add **Better Multiline String 💡** from the **Better Thi
 | `STRING` | Output | This node's text, after any chained text. |
 
 ## Layout
+
+The node's code sits in `src/`, apart from the files that ComfyUI reads from the root.
 
 - `src/` holds the node's source.
 - `tests/` holds the unit tests.
