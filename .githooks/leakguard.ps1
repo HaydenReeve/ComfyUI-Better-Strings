@@ -54,17 +54,17 @@ if ($allowlistPath -and -not (Test-Path -LiteralPath $allowlistPath -PathType Le
 # --- Terms ---------------------------------------------------------------------
 
 $denyTerms = @($denylistPath ? (Get-Content -LiteralPath $denylistPath -Encoding utf8 |
-        ForEach-Object { $_.Trim() } |
-        Where-Object { $_ -and -not $_.StartsWith('#') } |
-        Select-Object -Unique) : @())
+            ForEach-Object { $_.Trim() } |
+            Where-Object { $_ -and -not $_.StartsWith('#') } |
+            Select-Object -Unique) : @())
 
 # Public strings, longest first, removed from a line in any letter case before the
 # identity and denylist rules test it.
 $allowTerms = @($allowlistPath ? (Get-Content -LiteralPath $allowlistPath -Encoding utf8 |
-        ForEach-Object { $_.Trim() } |
-        Where-Object { $_ -and -not $_.StartsWith('#') } |
-        Select-Object -Unique |
-        Sort-Object Length -Descending) : @())
+            ForEach-Object { $_.Trim() } |
+            Where-Object { $_ -and -not $_.StartsWith('#') } |
+            Select-Object -Unique |
+            Sort-Object Length -Descending) : @())
 
 $identityTerms = [Collections.Generic.List[string]]::new()
 $userName = $settings['user.name']
@@ -107,10 +107,10 @@ $fileFindings = [Collections.Generic.List[object]]::new()
 # credential scan.
 $texts = [Collections.Generic.List[object]]::new()
 # The location to print for each file whose name holds a leak.
-$hiddenFiles = [Collections.Hashtable]::new([StringComparer]::Ordinal)
+$hiddenFiles = [Collections.Generic.Dictionary[string, string]]::new([StringComparer]::Ordinal)
 
 # Gives each rule that the text breaks.
-function Get-BrokenRules([string]$Text) {
+function Get-BrokenRule([string]$Text) {
     foreach ($rule in $patternRules.Keys) {
         if ($Text -match $patternRules[$rule]) { $rule }
     }
@@ -127,7 +127,7 @@ function Get-BrokenRules([string]$Text) {
 # and its number, and has a location only when the name is new.
 function Test-Text([string]$Text, [string]$Location, [string]$File, [string]$Number) {
     $source = [pscustomobject]@{ Text = $Text; Location = $Location; File = $File; Number = $Number }
-    foreach ($rule in Get-BrokenRules $Text) { Add-TextFinding $rule $source }
+    foreach ($rule in Get-BrokenRule $Text) { Add-TextFinding $rule $source }
     $texts.Add($source)
 }
 
@@ -151,7 +151,7 @@ function Test-Diff([string[]]$DiffLines, [string]$Prefix) {
     foreach ($line in $DiffLines) {
         if ($oldLeft -gt 0 -or $newLeft -gt 0) {
             if ($line.StartsWith([char]'+')) {
-                foreach ($rule in Get-BrokenRules $line.Substring(1)) { Add-FileFinding $rule $file $newLine }
+                foreach ($rule in Get-BrokenRule $line.Substring(1)) { Add-FileFinding $rule $file $newLine }
                 $newLine++; $newLeft--
             }
             elseif ($line.StartsWith([char]'-')) { $oldLeft-- }
@@ -205,7 +205,7 @@ function Test-Commit([string]$Sha) {
 
 # Runs gitleaks with the shared rules alone, and gives each credential it finds.
 # With this exit code, only a scan that didn't finish gives another one.
-function Get-Credentials([string[]]$ScanArgs) {
+function Find-Credential([string[]]$ScanArgs) {
     $json = gitleaks @ScanArgs "--config=$(Join-Path $PSScriptRoot 'gitleaks.toml')" --ignore-gitleaks-allow `
         "--gitleaks-ignore-path=$emptyTree" --redact --no-banner --log-level warn --exit-code 0 `
         --report-format json --report-path -
@@ -214,8 +214,8 @@ function Get-Credentials([string[]]$ScanArgs) {
 }
 
 # Adds a finding for each credential in the files of the commits or the index.
-function Test-FileCredentials([string[]]$ScanArgs) {
-    foreach ($leak in Get-Credentials (@('git', $emptyTree) + $ScanArgs)) {
+function Test-FileCredential([string[]]$ScanArgs) {
+    foreach ($leak in Find-Credential (@('git', $emptyTree) + $ScanArgs)) {
         $commit = $leak.Commit ? "$($leak.Commit.Substring(0, 7)):" : ''
         Add-FileFinding 'credential' "$commit$($leak.File)" $leak.StartLine
     }
@@ -223,7 +223,7 @@ function Test-FileCredentials([string[]]$ScanArgs) {
 
 # Adds a finding for each credential in the text outside the files. The scan slows the
 # commit, so it runs only when there is a finding to hide or new text to block.
-function Test-TextCredentials {
+function Test-TextCredential {
     if (-not $fileFindings -and -not ($texts | Where-Object Location)) { return }
     # Gitleaks skips a file whose first 100,000 bytes look like a program or a
     # document. Text that starts with MZ does, so the file starts with blank lines.
@@ -235,10 +235,10 @@ function Test-TextCredentials {
     # Neither keeps a run of dashes, because the first line of a private key would then
     # look like a whole key beside its own copy.
     $lines = @($texts.Text) + @($texts.Text -replace '[^\w~+=-]|-{3,}', ' ') +
-        @($texts.Text -replace '(?<!\S)[^\w\s]+|[^\w\s]+(?!\S)', ' ')
+    @($texts.Text -replace '(?<!\S)[^\w\s]+|[^\w\s]+(?!\S)', ' ')
     $file = Join-Path $temp 'text'
     [IO.File]::WriteAllText($file, "`n" * $blank + ($lines -join "`n"))
-    $found = Get-Credentials 'dir', $file | ForEach-Object { ($_.StartLine - $blank - 1) % $texts.Count }
+    $found = Find-Credential 'dir', $file | ForEach-Object { ($_.StartLine - $blank - 1) % $texts.Count }
     foreach ($index in $found | Sort-Object -Unique) { Add-TextFinding 'credential' $texts[$index] }
 }
 
@@ -247,7 +247,7 @@ function Test-Range([string[]]$Range) {
     $commits = @(git rev-list @Range)
     if ($LASTEXITCODE -ne 0) { Fail 'git could not read the commits' }
     foreach ($sha in $commits) { Test-Commit $sha }
-    if ($commits) { Test-FileCredentials "--log-opts=--diff-merges=remerge $Range" }
+    if ($commits) { Test-FileCredential "--log-opts=--diff-merges=remerge $Range" }
     return $commits.Count
 }
 
@@ -268,8 +268,8 @@ try {
     if ($Mode -eq 'pre-commit') {
         $scope = 'staged changes'
         Test-Diff (Get-Diff 'diff', '--cached') ''
-        Test-FileCredentials '--pre-commit', '--staged'
-        Test-TextCredentials
+        Test-FileCredential '--pre-commit', '--staged'
+        Test-TextCredential
     }
     elseif ($Mode -eq 'ci') {
         $range, $textFile = $HookArgs
@@ -278,7 +278,7 @@ try {
             $n = 1
             foreach ($line in @(Get-Content -LiteralPath $textFile -Encoding utf8)) { Test-Text $line "text:$n"; $n++ }
         }
-        Test-TextCredentials
+        Test-TextCredential
     }
     else {
         # pre-push: git passes <remote name> <url>. When pushing straight to a URL
@@ -299,7 +299,7 @@ try {
             $n++
         }
         $commitCount = $tips ? (Test-Range ($tips + $exclude)) : 0
-        if ($tips) { Test-TextCredentials }
+        if ($tips) { Test-TextCredential }
         $scope = "$commitCount pushed commit(s)"
     }
 }
