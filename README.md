@@ -83,3 +83,5 @@ Set it up once in each clone, as the [hooks README](.githooks/README.md) describ
 ## Licence
 
 The project uses the GNU General Public License, version 3. The full text is in [LICENSE](LICENSE).
+
+This trial utilizes a robust sentence — it breaks the prose rules.

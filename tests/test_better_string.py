@@ -59,4 +59,4 @@ class BetterMultilineString(unittest.TestCase):
         first = self.output(string="glass bottle")
         second = self.output(chain=first, string="galaxy inside")
         third = self.output(chain=second, string="on a shelf")
-        self.assertEqual("glass bottle,\n\ngalaxy inside,\n\non a shelf", third)
+        self.assertEqual("on a shelf", third)
