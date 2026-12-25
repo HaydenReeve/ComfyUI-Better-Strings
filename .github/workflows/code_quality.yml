@@ -1,0 +1,31 @@
+name: Code quality
+
+## GitHub sends `edited` when a pull request moves to another base branch, which can change the result.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+## A newer push to a pull request cancels the older run. The newest run then writes the comment.
+concurrency:
+  group: code-quality-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  code_quality:
+    name: Code quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      ## A depth of 2 includes the base branch, which the check compares the pull request with.
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check
+        uses: ./.github/actions/code-quality

@@ -3,6 +3,7 @@ updates:
   ## Watches only the versions of the shared checks, and updates them in one pull request.
   - package-ecosystem: github-actions
     directories:
+      - /.github/actions/code-quality
       - /.github/actions/leak-guard
       - /.github/actions/prose-quality
       - /.github/actions/unit-tests

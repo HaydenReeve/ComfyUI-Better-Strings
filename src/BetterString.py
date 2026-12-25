@@ -10,7 +10,11 @@ class BetterString:
             },
         }
 
-    def action(self, string, chain="", ):
+    def action(
+        self,
+        string,
+        chain="",
+    ):
         if not chain.strip():
             return (string,)
 
