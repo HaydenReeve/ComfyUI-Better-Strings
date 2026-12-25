@@ -1,7 +1,9 @@
 name: Tests
 
+## GitHub sends `edited` when a pull request moves to another base branch, which can change the result.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   push:
     branches:
       - main
