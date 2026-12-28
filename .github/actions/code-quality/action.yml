@@ -4,4 +4,4 @@ description: Runs the shared check on this repository. The version appears only 
 runs:
   using: composite
   steps:
-    - uses: HaydenReeve/.github/actions/code-quality@v0.7.0
+    - uses: HaydenReeve/.github/actions/code-quality@v0.7.1
