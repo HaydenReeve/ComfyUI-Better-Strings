@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-better-strings"
-description = "A multiline text node for ComfyUI that chains into the next one, so you build long text from parts you can read whole."
+description = "Strings should be easy, and simple. This extension aims to provide a set of nodes that make working with strings in ComfyUI a little bit easier."
 version = "1.0.0"
 license = { text = "AGPL-3.0-only" }
 dependencies = []
