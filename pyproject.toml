@@ -1,14 +1,14 @@
 [project]
 name = "comfyui-better-strings"
-description = "Strings should be easy, and simple. This extension aims to provide a set of nodes that make working with strings in ComfyUI a little bit easier."
+description = "A multiline text node for ComfyUI that chains into the next one, so you build long text from parts you can read whole."
 version = "1.0.0"
-license = { file = "LICENSE" }
+license = { text = "AGPL-3.0-only" }
+dependencies = []
 
 [project.urls]
 Repository = "https://github.com/HaydenReeve/ComfyUI-Better-Strings"
-#  Used by Comfy Registry https://comfyregistry.org
 
+# The Comfy Registry reads this table: https://docs.comfy.org/registry/specifications
 [tool.comfy]
 PublisherId = "greysion"
 DisplayName = "ComfyUI-Better-Strings"
-Icon = ""
