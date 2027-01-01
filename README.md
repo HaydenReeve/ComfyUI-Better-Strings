@@ -60,7 +60,6 @@ The node's code sits in `src/`, apart from the files that ComfyUI reads from the
 - `src/` holds the node's source.
 - `tests/` holds the unit tests.
 - `assets/readme/` holds the README art.
-- `.githooks/` holds the hooks that block personal data from commits and pushes.
 - `.github/workflows/` holds the test, code quality, prose quality, issue prose, leak guard, and Dependabot merge workflows, and the one that publishes to the Comfy Registry.
 - `.github/actions/` holds the versions of the shared checks, and `.github/dependabot.yml` keeps them current.
 - `__init__.py` registers the node, and ComfyUI imports it from the cloned folder's root.
@@ -78,7 +77,7 @@ python -m unittest discover -s tests
 
 The repository's leak guard blocks commits and pushes that hold personal or machine-specific data.
 
-Set it up once in each clone, as the [hooks README](.githooks/README.md) describes. The shared checks in [`HaydenReeve/.github`](https://github.com/HaydenReeve/.github) read every pull request, and a leak, a failing unit test, a new linter finding, or new text that breaks the prose rules blocks the merge.
+Set it up once in each clone, as the [hooks README](https://github.com/HaydenReeve/.github/blob/main/.githooks/README.md#setup) describes. The shared checks in [`HaydenReeve/.github`](https://github.com/HaydenReeve/.github) read every pull request, and a leak, a failing unit test, a new linter finding, or new text that breaks the prose rules blocks the merge.
 
 ## Licence
 
